@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>예화 금고 · 장유중앙교회</title>
+<meta name="theme-color" content="#8a5a2b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="예화금고">
+<style>:root{--bg:#faf7f2;--card:#fff;--ink:#2b2622;--soft:#6f665e;--line:#e6dfd5;--accent:#8a5a2b;--accent2:#f3e7d8;--ok:#2f7a4a;--warn:#b3402a}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+header{background:var(--accent);color:#fff;padding:18px 18px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:1.45rem;letter-spacing:-.02em}
+header p{margin:2px 0 0;font-size:.9rem;opacity:.9}
+.hbtns{position:absolute;right:12px;top:14px;display:flex;gap:6px}
+.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 10px;font-size:.8rem}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:6px 0 6px;font-size:.95rem}
+input,textarea,select{width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px}
+.row>input{flex:1}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:1.05rem;font-weight:700;white-space:nowrap}
+.btn.light{background:var(--accent2);color:var(--accent)}
+.btn.small{padding:7px 12px;font-size:.85rem;border-radius:10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:1rem;color:var(--soft)}
+.tabs button.on{border-color:var(--accent);color:var(--accent);background:var(--accent2)}
+h2{font-size:1.1rem;margin:18px 4px 8px;color:var(--accent)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.item .t{font-weight:800;font-size:1.05rem}
+.item .m{color:var(--soft);font-size:.88rem;margin-top:2px}
+.item ul{margin:8px 0 0;padding-left:20px}
+.item .snip{margin-top:8px;font-size:.95rem;background:#fbf8f3;border-left:4px solid var(--accent2);padding:6px 10px;border-radius:6px}
+.item a{color:var(--accent);font-weight:700}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--accent2);color:var(--accent);margin-right:4px;font-weight:700;vertical-align:middle}
+.tag.ban{background:#fde3dd;color:var(--warn)}
+.tag.ok{background:#dff1e5;color:var(--ok)}
+mark{background:#ffe58a;padding:0 2px;border-radius:3px}
+.msg{padding:14px;border-radius:12px;background:#fff;border:1px dashed var(--line);color:var(--soft);text-align:center}
+.msg.err{color:var(--warn);border-color:#f2c2b8}
+.msg.good{color:var(--ok);border-color:#bfe2cb}
+.busy{padding:18px;text-align:center;color:var(--soft)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--accent2);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.overlay{position:fixed;inset:0;background:rgba(43,38,34,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.overlay[hidden]{display:none}
+.overlay .box{max-width:420px;width:100%}
+.hint{font-size:.85rem;color:var(--soft);margin-top:6px}
+.ai{white-space:pre-wrap;background:#fffdf7;border:2px solid var(--accent2);border-radius:14px;padding:14px;font-size:1rem}
+.idxbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:760px;margin:0 auto;padding:8px 14px 0;font-size:.8rem;color:var(--soft)}
+.idxbar button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:.8rem;color:var(--soft);white-space:nowrap}
+</style>
+<script src="app-common.js"></script>
+</head><body>
+<header><h1>🗝 예화 금고</h1><p>이 예화, 전에 썼을까? 드라이브 설교 전체에서 찾아 드립니다</p>
+<div class="hbtns"><button id="installBtn" hidden>📲 설치</button><button id="logout">🔒</button></div></header>
+<div class="idxbar"><span id="idxInfo">목차를 불러오는 중…</span><button id="refreshBtn">🔄 지금 새로고침</button></div>
+<main>
+  <div class="box">
+    <label for="q">어떤 예화를 쓰려고 하시나요?</label>
+    <input id="q" placeholder="예: 킵초게, 모네, 베를린 장벽" enterkeyhint="search" autocomplete="off">
+    <p class="hint">글자를 치는 대로 바로 찾습니다. 띄어 쓰면 두 낱말이 모두 들어간 것만 보여 드립니다.</p>
+  </div>
+  <div id="out"></div>
+  <div id="deepBox" hidden>
+    <button id="deepBtn" class="btn light" style="width:100%">📄 PDF 원고 안까지 찾기 (몇 초 걸림)</button>
+    <div id="deepOut" style="margin-top:10px"></div>
+  </div>
+</main>
+<script>
+let timer = null;
+function search() {
+  const q = $('#q').value.trim();
+  const out = $('#out');
+  $('#deepOut').innerHTML = '';
+  if (!q) { out.innerHTML = ''; $('#deepBox').hidden = true; return; }
+  if (!INDEX) { busy(out, '목차를 받는 중입니다…'); return; }
+  const words = wordsOf(q);
+  const hist = INDEX.history.filter(x => words.every(w => x._low.includes(w)));
+  const files = INDEX.sermons.filter(s => words.every(w => s._low.includes(w))).sort(bySort);
+  let html = '';
+  if (hist.some(x => x.b)) html += '<div class="msg err">⛔ <b>영구 사용 금지</b> 목록에 있는 예화입니다.</div>';
+  else if (hist.length || files.length) html += '<div class="msg err">⚠️ 이미 쓴 적이 있는 예화입니다. 아래에서 어디에 썼는지 확인하세요.</div>';
+  else html += '<div class="msg good">✅ 예화 이력과 설교 기록에는 없습니다. 새 예화로 보입니다.<br><span class="hint">옛 PDF 원고까지 확인하려면 아래 버튼을 누르세요.</span></div>';
+  if (hist.length) {
+    html += '<h2>📒 예화 사용 이력에서 (' + hist.length + ')</h2>' + hist.slice(0, 40).map(x =>
+      '<div class="item">' + (x.b ? '<span class="tag ban">영구 금지</span>' : '') +
+      (x.s ? '<div class="m">' + h(x.s) + '</div>' : '') + '<div>' + mark(x.t, q) + '</div></div>').join('');
+  }
+  if (files.length) html += '<h2>📄 설교 기록에서 (' + files.length + ')</h2>' + files.slice(0, 30).map(f => sermonCard(f, q)).join('');
+  out.innerHTML = html;
+  $('#deepBox').hidden = false;
+}
+async function deep() {
+  const q = $('#q').value.trim(), out = $('#deepOut');
+  if (!q) return;
+  busy(out, '드라이브에서 PDF 원고 안의 글까지 찾는 중입니다…');
+  try {
+    const list = await api({ action: 'deep', q });
+    out.innerHTML = list.length ? '<h2>🔎 드라이브 직접 검색 (' + list.length + ')</h2>' + list.map(f =>
+      '<div class="item"><span class="tag">' + h(f.kind) + '</span><div class="t">' + h(f.name) + '</div><div style="margin-top:6px"><a href="' + h(f.url) + '" target="_blank" rel="noopener">원고 열기 →</a></div></div>').join('')
+      : '<div class="msg good">PDF 원고에서도 찾지 못했습니다.</div>';
+  } catch (e) { fail(out, e); }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 120); });
+  $('#deepBtn').onclick = deep;
+});
+window.onUnlocked = () => { $('#q').focus(); ensureIndex(search); };
+window.onIndexRefreshed = search;
+</script>
+
+<!-- 공통: 비밀번호 화면 + 설치 안내 (각 앱 index.html 아래쪽에 들어감) -->
+<div id="lock" class="overlay" hidden>
+  <div class="box">
+    <label for="pwInput">🔒 교역자 전용</label>
+    <p id="lockMsg" class="hint"></p>
+    <div class="row"><input id="pwInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호"><button id="pwBtn" class="btn">열기</button></div>
+  </div>
+</div>
+<div id="installGuide" class="overlay" hidden>
+  <div class="box">
+    <label>📲 홈 화면에 설치하기</label>
+    <div id="iosGuide"><p>① 아래쪽 <b>공유 버튼(□↑)</b>을 누릅니다.<br>② <b>'홈 화면에 추가'</b>를 누릅니다.<br>③ 오른쪽 위 <b>'추가'</b>를 누르면 끝입니다.</p></div>
+    <div id="androidGuide"><p>① 오른쪽 위 <b>점 세 개(⋮)</b>를 누릅니다.<br>② <b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b>를 누릅니다.<br>③ <b>'설치'</b>를 누르면 끝입니다.</p></div>
+    <button id="installClose" class="btn" style="width:100%">알겠습니다</button>
+  </div>
+</div>
+
+</body></html>
